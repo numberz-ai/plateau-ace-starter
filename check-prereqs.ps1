@@ -46,7 +46,7 @@ if (Has dotnet) {
 # Node
 if (Has node) {
   $v = node --version; $m = Major $v
-  if ($m -eq 22 -or $m -eq 24) { Pass "Node $v" } else { Fail "Node $v (need 22 or 24 LTS)" }
+  if ($m -eq 22 -or $m -eq 24) { Pass "Node $v" } elseif ($m -gt 24) { Warn "Node $v (runs, with warnings; 22 or 24 LTS recommended)" } else { Fail "Node $v (need 22 or 24 LTS)" }
   if (Has npm) { Pass "npm $(npm --version)" } else { Fail "npm missing" }
 } else { Fail "Node.js not installed (need 22 or 24 LTS)" }
 
@@ -66,7 +66,7 @@ if (Has gh) {
 if (Has code) { Pass "VS Code found" } else { Warn "VS Code command 'code' not found (fine if you use Visual Studio)" }
 
 # Ports
-foreach ($p in 5080, 4200) {
+foreach ($p in 5080, 5090, 4200) {
   $busy = Get-NetTCPConnection -LocalPort $p -State Listen -ErrorAction SilentlyContinue
   if ($busy) { Fail "Port $p is in use; close what is using it" } else { Pass "Port $p free" }
 }
@@ -85,5 +85,5 @@ foreach ($u in $urls) {
 if ($env:HTTPS_PROXY) { Say "INFO  HTTPS proxy is set" } else { Say "INFO  No HTTPS proxy set (fine off the corporate network)" }
 
 Say "-----------------------------------------------------------"
-if ($script:fails -eq 0) { Say "RESULT  READY. Attach $out to your Pre-check issue in GitLab." }
-else { Say "RESULT  $($script:fails) item(s) to fix. Fix them, run again, then attach $out." }
+if ($script:fails -eq 0) { Say "RESULT  READY. Nothing to fix." }
+else { Say "RESULT  $($script:fails) item(s) to fix. Fix them, run again, then send $out to the facilitator." }

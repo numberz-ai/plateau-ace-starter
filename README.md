@@ -1,6 +1,6 @@
 # Plateau University · Course Registration
 
-Workshop starter. To use it, click **Use this template** (private copy) or clone it. Never push to this repository directly.
+Workshop starter. Clone it, or fork it with `gh repo fork --remote` if you want to push branches and open pull requests. Nobody pushes to this repository directly; pull requests stay inside your own fork.
 
 The app for the Plateau ACE hands-on workshop. Students browse sections, enroll, join waitlists and drop.
 Advisors and the registrar see what they are allowed to see.
@@ -12,6 +12,7 @@ Advisors and the registrar see what they are allowed to see.
 You need the .NET 10 SDK, Node 22 or 24 LTS, and Git. See the Participant Guide for the full list.
 
 ```bash
+bash check-prereqs.sh             # Mac: laptop check, reads only (Windows: .\check-prereqs.ps1)
 dotnet test                       # API and rule tests
 ./run.sh                          # Mac: API on :5080, web on :4200
 .\run.ps1                         # Windows

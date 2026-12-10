@@ -46,7 +46,7 @@ else fail ".NET SDK not installed (need 10)"; fi
 # Node
 if command -v node >/dev/null; then
   v="$(node --version)"; m="$(major "$v")"
-  { [ "$m" -eq 22 ] || [ "$m" -eq 24 ]; } && pass "Node $v" || fail "Node $v (need 22 or 24 LTS)"
+  if [ "$m" -eq 22 ] || [ "$m" -eq 24 ]; then pass "Node $v"; elif [ "$m" -gt 24 ]; then warn "Node $v (runs, with warnings; 22 or 24 LTS recommended)"; else fail "Node $v (need 22 or 24 LTS)"; fi
   command -v npm >/dev/null && pass "npm $(npm --version)" || fail "npm missing"
 else fail "Node.js not installed (need 22 or 24 LTS)"; fi
 
@@ -65,7 +65,7 @@ else warn "GitHub CLI 'gh' not found (pull request stages: you will compare file
 command -v code >/dev/null && pass "VS Code found" || warn "VS Code command 'code' not found (fine if you use another editor)"
 
 # Ports
-for p in 5080 4200; do
+for p in 5080 5090 4200; do
   if lsof -iTCP:$p -sTCP:LISTEN >/dev/null 2>&1; then fail "Port $p is in use; close what is using it"; else pass "Port $p free"; fi
 done
 
@@ -77,5 +77,5 @@ done
 [ -n "${HTTPS_PROXY:-${https_proxy:-}}" ] && say "INFO  HTTPS proxy is set" || say "INFO  No HTTPS proxy set (fine off the corporate network)"
 
 say "-----------------------------------------------------------"
-if [ "$FAILS" -eq 0 ]; then say "RESULT  READY. Attach $OUT to your Pre-check issue in GitLab."
-else say "RESULT  $FAILS item(s) to fix. Fix them, run again, then attach $OUT."; fi
+if [ "$FAILS" -eq 0 ]; then say "RESULT  READY. Nothing to fix."
+else say "RESULT  $FAILS item(s) to fix. Fix them, run again, then send $OUT to the facilitator."; fi

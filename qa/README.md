@@ -9,6 +9,8 @@
 | `quiz/BUG-<id>.json` | Developer plugin | Two questions about the fix, answered on the Quiz page |
 | `quiz-results.json` | The Quiz page | Each developer's score |
 
+`results.json` and `plugin-results.json` are git-ignored. **Workshop tools > Reset** clears them and removes the `bugs/BUG-*.md` files, so every run starts clean. The cases stay.
+
 ## Connect the QA page to Azure DevOps (once per laptop)
 
 1. In Azure DevOps: your picture (top right) > Personal access tokens > New token.
