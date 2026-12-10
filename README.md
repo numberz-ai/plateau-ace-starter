@@ -40,6 +40,7 @@ reset (or delete the file) so the tables are created again.
 | `src/Registration.Web` | Angular front end. Browser tests in `e2e/` |
 | `tests/Registration.Tests` | NUnit rule and API tests |
 | `docs/requirements` | REG-101 to REG-109, the stories and acceptance criteria |
+| `docs/REQUIREMENTS.md`, `docs/ACE-Requirements-All-in-One.pdf` | All the requirements in one document (the PDF is built from the Markdown) |
 | `docs/test-data.md` | The seeded users, sections and transcripts |
 | `docs/api.md` | API paths and shapes. Keep them: grading calls them |
 | `docs/regression` | Testers' regression cases |
