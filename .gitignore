@@ -26,3 +26,6 @@ qa/results.json
 
 # PR descriptions written by the visual-pr skill
 .pr/
+
+# Output of check-prereqs
+ace-precheck-*.txt
