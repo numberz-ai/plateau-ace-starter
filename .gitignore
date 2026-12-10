@@ -1,0 +1,28 @@
+bin/
+obj/
+*.db
+*.db-shm
+*.db-wal
+node_modules/
+dist/
+.angular/
+src/Registration.Web/e2e/report/
+test-results/
+playwright-report/
+.vs/
+.vscode/*
+!.vscode/extensions.json
+*.user
+.DS_Store
+
+# Azure DevOps settings for the QA helper hold a personal access token: never commit
+.qa/
+
+# Personal Claude settings stay on your laptop
+.claude/settings.local.json
+
+# Pass / Fail clicks from the QA page: personal, changes on every run
+qa/results.json
+
+# PR descriptions written by the visual-pr skill
+.pr/
