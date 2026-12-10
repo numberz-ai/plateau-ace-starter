@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { Api, errorMessage } from '../api';
+import { QaApi } from '../qa-api';
 
 @Component({
   selector: 'app-tools',
@@ -18,6 +19,7 @@ import { Api, errorMessage } from '../api';
 })
 export class Tools {
   private api = inject(Api);
+  private qa = inject(QaApi);
   protected now = signal('');
   protected draft = signal('');
   protected message = signal<string | null>(null);
@@ -32,6 +34,11 @@ export class Tools {
   }
 
   reset() {
-    this.api.reset().subscribe(r => { this.message.set(r.message); this.api.clock().subscribe(c => this.now.set(c.now)); });
+    this.api.reset().subscribe(r => {
+      this.message.set(r.message);
+      this.api.clock().subscribe(c => this.now.set(c.now));
+      // Also clear the QA page's results and saved bug files. The QA helper may not be running: that is fine.
+      this.qa.reset().subscribe({ next: q => this.message.set(`${r.message} ${q.message}.`), error: () => {} });
+    });
   }
 }

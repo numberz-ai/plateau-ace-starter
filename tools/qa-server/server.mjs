@@ -163,6 +163,14 @@ const routes = {
     writeJson(f('regression-cases.json'), cases);
     return kase;
   },
+  'POST /qa-api/reset': () => {
+    // Workshop reset: forget every result and every saved bug file. The cases themselves stay.
+    for (const n of ['results.json', 'plugin-results.json']) fs.rmSync(f(n), { force: true });
+    const dir = f('bugs');
+    const gone = fs.existsSync(dir) ? fs.readdirSync(dir).filter(n => /^BUG-.+\.md$/.test(n)) : [];
+    for (const n of gone) fs.rmSync(path.join(dir, n), { force: true });
+    return { message: `QA results cleared, ${gone.length} bug file(s) removed` };
+  },
   'POST /qa-api/results': (b) => {
     if (!b.caseId || !['Pass', 'Fail'].includes(b.status)) throw Object.assign(new Error('caseId and status Pass or Fail are required'), { code: 400 });
     const results = readJson(f('results.json'), {});

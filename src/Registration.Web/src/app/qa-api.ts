@@ -27,6 +27,7 @@ export class QaApi {
     return this.http.post<QaResult>('/qa-api/results', { caseId, status, comment, tester });
   }
   addCase(c: { story: string; title: string; testData: string; steps: string; expected: string; tester: string }) { return this.http.post<QaCase>('/qa-api/cases', c); }
+  reset() { return this.http.post<{ message: string }>('/qa-api/reset', {}); }
   createBug(caseId: string, comment: string, tester: string) { return this.http.post<QaBug>('/qa-api/bugs', { caseId, comment, tester }); }
   quizzes() { return this.http.get<Quiz[]>('/qa-api/quiz'); }
   answer(bugId: number | string, developer: string, answers: number[]) {
